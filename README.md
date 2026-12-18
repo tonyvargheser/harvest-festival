@@ -17,4 +17,3 @@ Open `index.html` and edit the `CONFIG` block near the bottom:
 Repository Settings > Pages > Deploy from a branch > `main` / root.
 
 Guest names, phone numbers and emails are never stored in this repository.
-# harvest-festival
