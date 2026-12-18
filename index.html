@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harvest Festival – St John’s the Baptist Indian Orthodox Congregation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --parchment:#fbf5e6; --cream:#f3e9d0; --burgundy:#6e1f2b; --burgundy-d:#521620;
+  --gold:#b08a3e; --gold-l:#d9bd7c; --ink:#3a2a22; --muted:#7a6656; --green:#4a5d2e;
+  --display:"Cormorant Garamond","Palatino Linotype",Palatino,Georgia,serif;
+  --body:"EB Garamond","Palatino Linotype",Palatino,Georgia,serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; font-family:var(--body); font-size:18px; line-height:1.55; color:var(--ink);
+  background:
+    radial-gradient(ellipse at top, #fff9ea 0%, transparent 60%),
+    repeating-linear-gradient(45deg, rgba(176,138,62,.04) 0 2px, transparent 2px 8px),
+    #efe3c4;
+  padding:20px 12px 48px;
+}
+.frame{
+  max-width:880px; margin:0 auto; background:var(--parchment);
+  border:2px solid var(--gold); outline:1px solid var(--gold-l); outline-offset:-9px;
+  box-shadow:0 10px 40px rgba(82,22,32,.18); position:relative;
+}
+.frame::before,.frame::after{content:"❦";position:absolute;color:var(--gold);font-size:22px;line-height:1}
+.frame::before{top:14px;left:18px} .frame::after{top:14px;right:18px}
+.inner{padding:34px clamp(18px,5vw,56px) 40px}
+
+header{text-align:center}
+.kicker{font-family:var(--display);font-variant:small-caps;letter-spacing:.28em;color:var(--gold);font-weight:600;font-size:15px}
+h1{
+  font-family:var(--display); font-weight:700; color:var(--burgundy); margin:6px 0 4px;
+  font-size:clamp(28px,6.2vw,46px); line-height:1.08;
+}
+.sub{font-family:var(--display);font-style:italic;font-size:clamp(19px,3.6vw,24px);color:var(--muted);margin:0}
+.wheat{width:120px;height:auto;margin:0 auto 4px;display:block}
+.orn{display:block;width:min(320px,70%);margin:14px auto}
+
+.steps{display:flex;justify-content:center;gap:10px;margin:8px 0 24px;font-family:var(--display);font-variant:small-caps;letter-spacing:.08em}
+.step{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:16px;font-weight:600}
+.step b{display:grid;place-items:center;width:28px;height:28px;border:1.5px solid var(--gold);border-radius:50%;font-weight:700}
+.step.on{color:var(--burgundy)} .step.on b{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
+.step+.step::before{content:"";width:34px;height:1px;background:var(--gold);margin-right:2px}
+
+.slide{animation:fade .45s ease}
+.slide[hidden]{display:none}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+h2{font-family:var(--display);color:var(--burgundy);font-size:clamp(25px,4.6vw,32px);margin:0 0 6px;text-align:center;font-weight:700}
+.epigraph{text-align:center;font-style:italic;color:var(--muted);margin:0 auto 18px;max-width:560px}
+.epigraph cite{display:block;font-style:normal;font-variant:small-caps;letter-spacing:.12em;font-size:15px;color:var(--gold)}
+.welcome{text-align:center;max-width:640px;margin:0 auto 22px}
+.welcome p{margin:0 0 10px}
+
+fieldset{border:1px solid var(--gold-l);background:rgba(255,255,255,.45);padding:18px clamp(14px,3vw,26px) 8px;margin:0 0 18px}
+legend{font-family:var(--display);font-variant:small-caps;letter-spacing:.14em;font-weight:700;color:var(--burgundy);padding:0 10px;font-size:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.field{display:flex;flex-direction:column;margin-bottom:14px}
+.field.full{grid-column:1/-1}
+label.lbl{font-size:15px;font-variant:small-caps;letter-spacing:.1em;color:var(--muted);font-weight:500;margin-bottom:2px}
+label.lbl i{color:var(--burgundy);font-style:normal}
+input[type=text],input[type=email],input[type=tel],input[type=number],textarea{
+  font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--gold);
+  padding:7px 2px;border-radius:0;width:100%;
+}
+textarea{border:1.5px solid var(--gold);padding:8px 10px;min-height:76px;resize:vertical;background:rgba(255,255,255,.5)}
+input:focus,textarea:focus{outline:none;border-color:var(--burgundy);box-shadow:0 2px 0 var(--burgundy)}
+textarea:focus{box-shadow:0 0 0 2px rgba(110,31,43,.18)}
+input:user-invalid{border-color:#b3261e}
+.hint{font-size:15px;color:var(--muted);margin:0 0 14px;font-style:italic}
+
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+.nav.end{justify-content:flex-end}
+.btn{
+  font-family:var(--display);font-variant:small-caps;letter-spacing:.14em;font-weight:700;font-size:18px;
+  padding:12px 30px;border:1.5px solid var(--burgundy);background:var(--burgundy);color:#fdf6e3;cursor:pointer;
+  transition:background .2s, transform .1s;
+}
+.btn:hover{background:var(--burgundy-d)} .btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--burgundy)} .btn.ghost:hover{background:rgba(110,31,43,.08)}
+.btn:focus-visible,.chip:focus-within,.dish-main:focus-within{outline:3px solid rgba(176,138,62,.6);outline-offset:2px}
+
+/* Meals */
+.meal{margin:0 0 26px}
+.meal-head{display:flex;align-items:baseline;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:12px;border-bottom:1px solid var(--gold-l);padding-bottom:6px}
+.meal-head h3{font-family:var(--display);font-size:clamp(24px,4.2vw,30px);color:var(--burgundy);margin:0;font-weight:700}
+.meal-head .time{font-family:var(--display);font-style:italic;color:var(--gold);font-size:20px;font-weight:600}
+.dishes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.dish{background:#fffdf6;border:1px solid var(--gold-l);transition:border-color .2s, box-shadow .2s;display:flex;flex-direction:column}
+.dish.selected{border-color:var(--burgundy);box-shadow:0 0 0 1.5px var(--burgundy) inset}
+.dish-main{display:flex;flex-direction:column;cursor:pointer;position:relative;flex:1}
+.dish-main input{position:absolute;opacity:0}
+.dish figure{margin:0;background:linear-gradient(#f7ecd0,#efdfb8);border-bottom:1px solid var(--gold-l);padding:6px 6px 0}
+.dish figure svg{display:block;width:100%;height:auto}
+.dish .pad{padding:12px 16px 12px}
+.dish-title{display:block;font-family:var(--display);font-size:23px;font-weight:700;color:var(--burgundy);line-height:1.15}
+.dish-desc{display:block;font-size:16px;color:var(--muted);margin-top:2px}
+.tick{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--gold);background:#fffdf6;color:transparent;display:grid;place-items:center;font-size:16px;font-weight:700}
+.dish.selected .tick{background:var(--burgundy);border-color:var(--burgundy);color:#fff}
+.qty{display:flex;align-items:center;gap:10px;padding:8px 16px 12px;font-size:16px;color:var(--muted)}
+.qty[hidden]{display:none}
+.qty button{width:30px;height:30px;border:1.5px solid var(--gold);background:transparent;color:var(--burgundy);font-size:20px;line-height:1;cursor:pointer;font-family:var(--body)}
+.qty button:hover{background:rgba(176,138,62,.15)}
+.qty output{min-width:24px;text-align:center;font-weight:600;color:var(--ink);font-size:19px}
+.dishes.text-only .dish-main .pad{padding-top:16px}
+.dishes.text-only .dish-main .pad{padding-right:50px}
+
+/* Charity */
+.charity{margin-top:30px;border:2px double var(--gold);padding:24px clamp(14px,3vw,30px);background:linear-gradient(#fffaea,#f8eed3);text-align:center}
+.charity h3{font-family:var(--display);color:var(--burgundy);font-size:clamp(24px,4.4vw,30px);margin:0 0 4px}
+.charity p{margin:0 auto 12px;max-width:600px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px 0 8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0}
+.chip span{display:block;padding:8px 20px;border:1.5px solid var(--gold);font-family:var(--display);font-size:21px;font-weight:700;color:var(--burgundy);cursor:pointer;background:#fffdf6;min-width:82px}
+.chip input:checked+span{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
+.chip input:focus-visible+span{outline:3px solid rgba(176,138,62,.6);outline-offset:2px}
+.other-amt{max-width:200px;margin:6px auto 4px}
+.other-amt[hidden]{display:none}
+.etransfer{margin:18px auto 0;max-width:520px;border:1px solid var(--gold);background:#fffdf6;padding:14px 16px;text-align:left}
+.etransfer dt{font-variant:small-caps;letter-spacing:.1em;color:var(--muted);font-size:15px}
+.etransfer dd{margin:0 0 8px;font-size:19px;word-break:break-word}
+.etransfer .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.copy{font:inherit;font-size:15px;border:1px solid var(--gold);background:transparent;color:var(--burgundy);padding:3px 12px;cursor:pointer}
+.copy:hover{background:rgba(176,138,62,.15)}
+.fine{font-size:15px;color:var(--muted);font-style:italic;margin-top:10px}
+.blessing{font-family:var(--display);font-style:italic;font-size:22px;color:var(--burgundy);text-align:center;margin:26px 0 0}
+
+dialog{border:2px solid var(--gold);background:var(--parchment);color:var(--ink);padding:0;max-width:560px;width:calc(100% - 24px);font-family:var(--body)}
+dialog::backdrop{background:rgba(58,42,34,.55)}
+.dlg{padding:26px clamp(18px,4vw,34px) 24px}
+.dlg h2{margin-bottom:4px}
+.dlg pre{white-space:pre-wrap;font-family:var(--body);font-size:17px;background:#fffdf6;border:1px solid var(--gold-l);padding:12px 14px;margin:14px 0;max-height:46vh;overflow:auto}
+.dlg .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.dlg .actions .btn{padding:9px 20px;font-size:16px}
+
+@media (max-width:560px){
+  body{font-size:17px;padding:10px 6px 36px}
+  .grid{grid-template-columns:1fr}
+  .frame::before,.frame::after{display:none}
+  .step span{display:none} .step.on span{display:inline}
+  .nav .btn{flex:1}
+}
+@media (prefers-reduced-motion:reduce){.slide{animation:none}}
+</style>
+</head>
+<body>
+
+<!-- reusable ornaments -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="ear" viewBox="0 0 40 100">
+      <path d="M20 100V24" stroke="#b08a3e" stroke-width="2" fill="none"/>
+      <g fill="#d9a441" stroke="#a97b2a" stroke-width=".8">
+        <ellipse cx="20" cy="12" rx="4" ry="9"/>
+        <ellipse cx="13" cy="30" rx="4" ry="8" transform="rotate(-28 13 30)"/><ellipse cx="27" cy="30" rx="4" ry="8" transform="rotate(28 27 30)"/>
+        <ellipse cx="13" cy="44" rx="4" ry="8" transform="rotate(-28 13 44)"/><ellipse cx="27" cy="44" rx="4" ry="8" transform="rotate(28 27 44)"/>
+        <ellipse cx="13" cy="58" rx="4" ry="8" transform="rotate(-28 13 58)"/><ellipse cx="27" cy="58" rx="4" ry="8" transform="rotate(28 27 58)"/>
+        <ellipse cx="14" cy="72" rx="4" ry="8" transform="rotate(-28 14 72)"/><ellipse cx="26" cy="72" rx="4" ry="8" transform="rotate(28 26 72)"/>
+      </g>
+    </symbol>
+    <symbol id="divider" viewBox="0 0 320 20">
+      <g stroke="#b08a3e" fill="none" stroke-width="1.2">
+        <path d="M0 10H130M190 10H320"/>
+        <path d="M130 10c8-9 14-9 20 0 6-9 12-9 20 0M130 10c8 9 14 9 20 0 6 9 12 9 20 0" stroke-width="1"/>
+      </g>
+      <path d="M160 3l7 7-7 7-7-7z" fill="#6e1f2b"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="frame"><div class="inner">
+
+<header>
+  <svg class="wheat" viewBox="0 0 120 100" aria-hidden="true">
+    <use href="#ear" x="40" width="40" height="100" transform="rotate(-26 60 100)"/>
+    <use href="#ear" x="40" width="40" height="100" transform="rotate(26 60 100)"/>
+    <use href="#ear" x="40" width="40" height="100"/>
+  </svg>
+  <div class="kicker">Harvest Festival</div>
+  <h1>St John’s the Baptist<br>Indian Orthodox Congregation</h1>
+  <p class="sub">A celebration of gratitude, fellowship &amp; food</p>
+  <svg class="orn" aria-hidden="true"><use href="#divider"/></svg>
+</header>
+
+<nav class="steps" aria-label="Progress">
+  <div class="step on" id="st1"><b>I</b><span>Welcome &amp; Details</span></div>
+  <div class="step" id="st2"><b>II</b><span>Food &amp; Giving</span></div>
+</nav>
+
+<form id="form" novalidate>
+
+<!-- ================= SLIDE 1 ================= -->
+<section class="slide" id="slide1" aria-labelledby="h-welcome">
+  <h2 id="h-welcome">Welcome to Our Harvest Festival</h2>
+  <p class="epigraph">“Thou crownest the year with thy goodness.”<cite>Psalm 65:11 (KJV)</cite></p>
+  <div class="welcome">
+    <p>Dear family and friends, we warmly invite you to join our congregation as we give thanks for the blessings of the year and share a festival of food and fellowship.</p>
+    <p>Please tell us a little about yourself below. On the next page you may, if you wish, choose the dishes you would like to enjoy.</p>
+  </div>
+
+  <fieldset>
+    <legend>Your Details</legend>
+    <div class="grid">
+      <div class="field full">
+        <label class="lbl" for="name">Full name <i>*</i></label>
+        <input type="text" id="name" name="name" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label class="lbl" for="phone">Phone <i>*</i></label>
+        <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" required>
+      </div>
+      <div class="field">
+        <label class="lbl" for="email">Email <i>*</i></label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label class="lbl" for="adults">Adults attending <i>*</i></label>
+        <input type="number" id="adults" name="adults" min="1" max="30" value="1" required>
+      </div>
+      <div class="field">
+        <label class="lbl" for="children">Children attending</label>
+        <input type="number" id="children" name="children" min="0" max="30" value="0">
+      </div>
+      <div class="field full">
+        <label class="lbl" for="notes">Allergies or special requests (optional)</label>
+        <textarea id="notes" name="notes" placeholder="e.g. no shellfish, vegetarian guests…"></textarea>
+      </div>
+    </div>
+  </fieldset>
+
+  <div class="nav end">
+    <button type="button" class="btn" id="next">Continue to the Menu &rarr;</button>
+  </div>
+</section>
+
+<!-- ================= SLIDE 2 ================= -->
+<section class="slide" id="slide2" hidden aria-labelledby="h-food">
+  <h2 id="h-food">The Food Festival</h2>
+  <p class="hint" style="text-align:center">Choosing is entirely optional. Tick any dishes you would like and set the number of portions.</p>
+  <svg class="orn" aria-hidden="true" style="margin-top:0"><use href="#divider"/></svg>
+
+  <!-- BREAKFAST -->
+  <div class="meal">
+    <div class="meal-head"><h3>Breakfast</h3><span class="time">9:30 – 11:30</span></div>
+    <div class="dishes">
+
+      <div class="dish">
+        <label class="dish-main">
+          <input type="checkbox" name="dish" value="Appam – Stew">
+          <figure>
+            <svg viewBox="0 0 280 170" role="img" aria-label="Illustration of lace-edged appam with vegetable stew">
+              <defs>
+                <radialGradient id="appamG" cx="50%" cy="50%" r="55%"><stop offset="0" stop-color="#fffbef"/><stop offset=".62" stop-color="#f8ebc9"/><stop offset=".9" stop-color="#d9a95c"/><stop offset="1" stop-color="#b9803a"/></radialGradient>
+                <radialGradient id="plate1" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#e9dcc0"/></radialGradient>
+              </defs>
+              <ellipse cx="140" cy="118" rx="128" ry="42" fill="url(#plate1)" stroke="#b08a3e" stroke-width="2"/>
+              <ellipse cx="140" cy="118" rx="108" ry="33" fill="none" stroke="#d9bd7c" stroke-width="1"/>
+              <!-- appam back -->
+              <ellipse cx="108" cy="92" rx="52" ry="26" fill="url(#appamG)" stroke="#b9803a" stroke-width="1.2"/>
+              <ellipse cx="108" cy="92" rx="50" ry="24" fill="none" stroke="#a8702c" stroke-width="2.2" stroke-dasharray="3 3.5" opacity=".7"/>
+              <!-- appam front -->
+              <ellipse cx="86" cy="116" rx="58" ry="28" fill="url(#appamG)" stroke="#b9803a" stroke-width="1.2"/>
+              <ellipse cx="86" cy="116" rx="56" ry="26" fill="none" stroke="#a8702c" stroke-width="2.4" stroke-dasharray="3 3.5" opacity=".7"/>
+              <ellipse cx="86" cy="116" rx="22" ry="10" fill="#fffdf4" opacity=".9"/>
+              <path d="M70 114c6-5 14-5 20-2M82 120c6-3 12-3 17 0" stroke="#e8d8ab" stroke-width="1.2" fill="none"/>
+              <!-- stew bowl -->
+              <path d="M170 82h96c0 30-18 50-48 50s-48-20-48-50z" fill="#6e1f2b" stroke="#521620" stroke-width="1.5"/>
+              <path d="M178 96h80" stroke="#d9bd7c" stroke-width="2"/>
+              <ellipse cx="218" cy="82" rx="48" ry="13" fill="#f7efd9" stroke="#d9bd7c" stroke-width="2"/>
+              <ellipse cx="218" cy="83" rx="42" ry="10" fill="#fbf4e0"/>
+              <g>
+                <circle cx="198" cy="82" r="5.5" fill="#e9cf86" stroke="#c9a85a"/><circle cx="222" cy="86" r="6" fill="#e9cf86" stroke="#c9a85a"/>
+                <rect x="206" y="77" width="9" height="5" rx="2" fill="#e68a38" transform="rotate(-18 210 80)"/><rect x="232" y="80" width="9" height="5" rx="2" fill="#e68a38" transform="rotate(14 236 82)"/>
+                <ellipse cx="214" cy="80" rx="6" ry="2.4" fill="#5b7a35" transform="rotate(-30 214 80)"/><ellipse cx="238" cy="87" rx="6" ry="2.4" fill="#5b7a35" transform="rotate(25 238 87)"/>
+                <circle cx="206" cy="88" r="2" fill="#3c4a22"/><circle cx="228" cy="78" r="2" fill="#3c4a22"/>
+              </g>
+              <path d="M200 40c6 10-6 14 0 24M222 36c6 10-6 14 0 28M244 42c6 10-6 14 0 22" stroke="#b6a98e" stroke-width="2" fill="none" stroke-linecap="round" opacity=".55"/>
+            </svg>
+          </figure>
+          <span class="pad"><span class="dish-title">Appam – Stew</span><span class="dish-desc">Soft, lace-edged rice hoppers with a gentle coconut-milk vegetable stew.</span></span>
+          <span class="tick">✓</span>
+        </label>
+        <div class="qty" hidden><span>Portions</span><button type="button" data-d="-1" aria-label="Fewer portions">−</button><output>1</output><button type="button" data-d="1" aria-label="More portions">+</button></div>
+      </div>
+
+      <div class="dish">
+        <label class="dish-main">
+          <input type="checkbox" name="dish" value="Porotta – Beef">
+          <figure>
+            <svg viewBox="0 0 280 170" role="img" aria-label="Illustration of layered porotta with beef curry">
+              <defs>
+                <linearGradient id="porG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0cc82"/><stop offset="1" stop-color="#cf9843"/></linearGradient>
+                <radialGradient id="plate2" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#e9dcc0"/></radialGradient>
+              </defs>
+              <ellipse cx="140" cy="118" rx="128" ry="42" fill="url(#plate2)" stroke="#b08a3e" stroke-width="2"/>
+              <ellipse cx="140" cy="118" rx="108" ry="33" fill="none" stroke="#d9bd7c" stroke-width="1"/>
+              <!-- porotta stack -->
+              <g stroke="#a8702c" stroke-width="1.2">
+                <ellipse cx="88" cy="124" rx="62" ry="24" fill="url(#porG)"/>
+                <ellipse cx="88" cy="112" rx="60" ry="24" fill="url(#porG)"/>
+                <ellipse cx="88" cy="100" rx="58" ry="23" fill="url(#porG)"/>
+              </g>
+              <g stroke="#b8802f" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".75">
+                <path d="M44 96c14-10 34-14 58-12M56 106c20-6 40-6 62 0M52 112c10 8 30 12 52 10M66 92c10 8 28 12 46 8"/>
+                <path d="M34 112c6 8 14 13 26 15M118 116c8-3 16-8 22-14"/>
+              </g>
+              <g fill="#f7dfa4" opacity=".8"><circle cx="72" cy="98" r="2"/><circle cx="104" cy="104" r="2"/><circle cx="90" cy="92" r="1.6"/><circle cx="60" cy="108" r="1.6"/></g>
+              <!-- beef bowl -->
+              <path d="M170 82h96c0 30-18 50-48 50s-48-20-48-50z" fill="#6e1f2b" stroke="#521620" stroke-width="1.5"/>
+              <path d="M178 96h80" stroke="#d9bd7c" stroke-width="2"/>
+              <ellipse cx="218" cy="82" rx="48" ry="13" fill="#7a3a1c" stroke="#d9bd7c" stroke-width="2"/>
+              <g fill="#4d2210" stroke="#331508" stroke-width=".8">
+                <rect x="190" y="76" width="14" height="9" rx="3" transform="rotate(-12 197 80)"/>
+                <rect x="208" y="79" width="16" height="10" rx="3" transform="rotate(10 216 84)"/>
+                <rect x="228" y="76" width="14" height="9" rx="3" transform="rotate(-8 235 80)"/>
+                <rect x="216" y="73" width="12" height="8" rx="3" transform="rotate(20 222 77)"/>
+              </g>
+              <g fill="#f6ead0"><rect x="200" y="86" width="9" height="2.4" rx="1" transform="rotate(10 204 87)"/><rect x="236" y="85" width="9" height="2.4" rx="1" transform="rotate(-14 240 86)"/><rect x="222" y="88" width="8" height="2.4" rx="1"/></g>
+              <ellipse cx="213" cy="75" rx="6" ry="2.4" fill="#5b7a35" transform="rotate(-30 213 75)"/><ellipse cx="240" cy="81" rx="6" ry="2.4" fill="#5b7a35" transform="rotate(30 240 81)"/>
+              <path d="M242 70c4-2 8-1 10 3-4 3-8 2-10-3z" fill="#b3261e"/>
+              <path d="M198 36c6 10-6 14 0 24M220 32c6 10-6 14 0 28M242 38c6 10-6 14 0 22" stroke="#b6a98e" stroke-width="2" fill="none" stroke-linecap="round" opacity=".55"/>
+            </svg>
+          </figure>
+          <span class="pad"><span class="dish-title">Porotta – Beef</span><span class="dish-desc">Flaky layered porotta served with a spiced Kerala-style beef roast.</span></span>
+          <span class="tick">✓</span>
+        </label>
+        <div class="qty" hidden><span>Portions</span><button type="button" data-d="-1" aria-label="Fewer portions">−</button><output>1</output><button type="button" data-d="1" aria-label="More portions">+</button></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- LUNCH -->
+  <div class="meal">
+    <div class="meal-head"><h3>Lunch</h3><span class="time">12:30 – 2:00</span></div>
+    <div class="dishes text-only">
+      <div class="dish"><label class="dish-main"><input type="checkbox" name="dish" value="Kappa – Beef"><span class="pad"><span class="dish-title">Kappa – Beef</span><span class="dish-desc">Mashed tapioca with spiced beef.</span></span><span class="tick">✓</span></label><div class="qty" hidden><span>Portions</span><button type="button" data-d="-1" aria-label="Fewer portions">−</button><output>1</output><button type="button" data-d="1" aria-label="More portions">+</button></div></div>
+      <div class="dish"><label class="dish-main"><input type="checkbox" name="dish" value="Kappa – Fish Curry"><span class="pad"><span class="dish-title">Kappa – Fish Curry</span><span class="dish-desc">Mashed tapioca with tangy fish curry.</span></span><span class="tick">✓</span></label><div class="qty" hidden><span>Portions</span><button type="button" data-d="-1" aria-label="Fewer portions">−</button><output>1</output><button type="button" data-d="1" aria-label="More portions">+</button></div></div>
+      <div class="dish"><label class="dish-main"><input type="checkbox" name="dish" value="Biriyani"><span class="pad"><span class="dish-title">Biriyani</span><span class="dish-desc">Fragrant spiced rice, festival style.</span></span><span class="tick">✓</span></label><div class="qty" hidden><span>Portions</span><button type="button" data-d="-1" aria-label="Fewer portions">−</button><output>1</output><button type="button" data-d="1" aria-label="More portions">+</button></div></div>
+    </div>
+  </div>
+
+  <!-- SNACKS -->
+  <div class="meal">
+    <div class="meal-head"><h3>Snacks</h3><span class="time">3:00 – 4:30</span></div>
+    <div class="dishes text-only">
+      <div class="dish"><label class="dish-main"><input type="checkbox" name="dish" value="Tea"><span class="pad"><span class="dish-title">Tea</span><span class="dish-desc">A hot cup of chai to end the day.</span></span><span class="tick">✓</span></label><div class="qty" hidden><span>Cups</span><button type="button" data-d="-1" aria-label="Fewer cups">−</button><output>1</output><button type="button" data-d="1" aria-label="More cups">+</button></div></div>
+      <div class="dish"><label class="dish-main"><input type="checkbox" name="dish" value="A Taste of Indian Snacks"><span class="pad"><span class="dish-title">A Taste of Indian Snacks</span><span class="dish-desc">An assortment of traditional savoury snacks.</span></span><span class="tick">✓</span></label><div class="qty" hidden><span>Portions</span><button type="button" data-d="-1" aria-label="Fewer portions">−</button><output>1</output><button type="button" data-d="1" aria-label="More portions">+</button></div></div>
+    </div>
+  </div>
+
+  <!-- CONCLUSION -->
+  <div class="charity">
+    <svg class="orn" aria-hidden="true" style="margin-top:0"><use href="#divider"/></svg>
+    <h3>In Conclusion — Giving with Thanksgiving</h3>
+    <p>Our harvest is a time to share what we have received. If you wish, please make a charity contribution by Interac e-Transfer. Every gift, large or small, is gratefully received.</p>
+
+    <div class="chips" role="radiogroup" aria-label="Contribution amount">
+      <label class="chip"><input type="radio" name="amount" value="10"><span>$10</span></label>
+      <label class="chip"><input type="radio" name="amount" value="25"><span>$25</span></label>
+      <label class="chip"><input type="radio" name="amount" value="50"><span>$50</span></label>
+      <label class="chip"><input type="radio" name="amount" value="100"><span>$100</span></label>
+      <label class="chip"><input type="radio" name="amount" value="other"><span>Other</span></label>
+    </div>
+    <div class="other-amt" id="otherWrap" hidden>
+      <label class="lbl" for="otherAmt" style="text-align:left">Amount (CAD)</label>
+      <input type="number" id="otherAmt" min="1" step="1" placeholder="e.g. 35">
+    </div>
+
+    <dl class="etransfer">
+      <dt>Send Interac e-Transfer to</dt>
+      <dd class="row"><span id="etEmail"></span><button type="button" class="copy" id="copyEt">Copy</button></dd>
+      <dt>Message / memo</dt>
+      <dd>Harvest Festival Charity</dd>
+    </dl>
+    <p class="fine">This form only records your intention. It does not process any payment — please send your e-Transfer separately from your own banking app.</p>
+  </div>
+
+  <p class="blessing">May God bless you and your family. Thank you for joining us!</p>
+
+  <div class="nav">
+    <button type="button" class="btn ghost" id="back">&larr; Back</button>
+    <button type="submit" class="btn">Submit My Response</button>
+  </div>
+</section>
+
+</form>
+</div></div>
+
+<dialog id="done">
+  <div class="dlg">
+    <h2>Thank You!</h2>
+    <p class="epigraph" style="margin-bottom:0">Your response is ready. Please keep a copy or send it to the organisers.</p>
+    <p id="sendStatus" role="status" style="text-align:center;font-weight:600;color:var(--burgundy);margin:10px 0 0"></p>
+    <pre id="summary"></pre>
+    <div class="actions">
+      <button type="button" class="btn" id="copySum">Copy Summary</button>
+      <a class="btn" id="mailSum" href="#" hidden style="text-decoration:none">Email to Organisers</a>
+      <button type="button" class="btn ghost" id="closeDlg">Close</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+/* ---------- Organiser settings: edit these ---------- */
+const CONFIG = {
+  etransferEmail: "treasurer@your-church-email.ca", // ← replace with the congregation's e-Transfer address
+  organiserEmail: "",                                // ← optional: enables the "Email to Organisers" button
+  formspreeEndpoint: ""                              // ← paste your Formspree URL, e.g. "https://formspree.io/f/xxxxxxxx"
+};
+/* ---------------------------------------------------- */
+
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+$("#etEmail").textContent = CONFIG.etransferEmail;
+
+const s1 = $("#slide1"), s2 = $("#slide2");
+function show(n){
+  s1.hidden = n !== 1; s2.hidden = n !== 2;
+  $("#st1").classList.toggle("on", n === 1);
+  $("#st2").classList.toggle("on", n === 2);
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+$("#next").addEventListener("click", () => {
+  const req = $$("input[required]", s1);
+  for (const el of req){ if (!el.checkValidity()){ el.reportValidity(); return; } }
+  show(2);
+});
+$("#back").addEventListener("click", () => show(1));
+
+/* dish selection + portions */
+$$(".dish").forEach(d => {
+  const cb = $("input", d), q = $(".qty", d), out = $("output", d);
+  cb.addEventListener("change", () => {
+    d.classList.toggle("selected", cb.checked);
+    q.hidden = !cb.checked;
+    if (cb.checked && !+out.value) out.value = 1;
+  });
+  $$(".qty button", d).forEach(b => b.addEventListener("click", () => {
+    out.value = Math.min(30, Math.max(1, (+out.value || 1) + +b.dataset.d));
+  }));
+});
+
+/* contribution */
+$$('input[name="amount"]').forEach(r => r.addEventListener("change", () => {
+  const other = $('input[name="amount"]:checked').value === "other";
+  $("#otherWrap").hidden = !other;
+  if (other) $("#otherAmt").focus();
+}));
+async function copy(text, btn){
+  try { await navigator.clipboard.writeText(text); }
+  catch { const t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+  if (btn){ const o = btn.textContent; btn.textContent = "Copied ✓"; setTimeout(() => btn.textContent = o, 1600); }
+}
+$("#copyEt").addEventListener("click", e => copy(CONFIG.etransferEmail, e.target));
+
+/* submit */
+$("#form").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const dishes = $$(".dish.selected").map(d => `  • ${$("input", d).value} × ${$("output", d).value}`);
+  let amt = f.get("amount");
+  if (amt === "other") amt = ($("#otherAmt").value || "").trim();
+  const lines = [
+    "HARVEST FESTIVAL RESPONSE",
+    "St John’s the Baptist Indian Orthodox Congregation",
+    "",
+    `Name: ${f.get("name")}`,
+    `Phone: ${f.get("phone")}`,
+    `Email: ${f.get("email")}`,
+    `Attending: ${f.get("adults")} adult(s), ${f.get("children") || 0} child(ren)`,
+    f.get("notes") ? `Notes: ${f.get("notes")}` : null,
+    "",
+    "Food choices:",
+    dishes.length ? dishes.join("\n") : "  (none selected)",
+    "",
+    amt ? `Charity contribution: $${amt} CAD by e-Transfer to ${CONFIG.etransferEmail}` : "Charity contribution: not specified"
+  ].filter(l => l !== null).join("\n");
+  $("#summary").textContent = lines;
+  const status = $("#sendStatus");
+  status.textContent = "";
+  if (CONFIG.formspreeEndpoint){
+    status.textContent = "Sending your response…";
+    fetch(CONFIG.formspreeEndpoint, {
+      method: "POST",
+      headers: {"Content-Type":"application/json","Accept":"application/json"},
+      body: JSON.stringify({
+        name: f.get("name"), phone: f.get("phone"), email: f.get("email"),
+        adults: f.get("adults"), children: f.get("children") || 0, notes: f.get("notes") || "",
+        food: dishes.join("\n") || "(none)", contribution: amt ? "$" + amt + " CAD" : "not specified",
+        summary: lines
+      })
+    }).then(r => { status.textContent = r.ok ? "✓ Your response has been sent to the organisers." : "We couldn’t send your response. Please copy the summary below and send it to the organisers."; })
+      .catch(() => { status.textContent = "We couldn’t send your response. Please copy the summary below and send it to the organisers."; });
+  }
+  const mail = $("#mailSum");
+  if (CONFIG.organiserEmail){
+    mail.hidden = false;
+    mail.href = `mailto:${CONFIG.organiserEmail}?subject=${encodeURIComponent("Harvest Festival response – " + f.get("name"))}&body=${encodeURIComponent(lines)}`;
+  }
+  $("#done").showModal();
+});
+$("#copySum").addEventListener("click", e => copy($("#summary").textContent, e.target));
+$("#closeDlg").addEventListener("click", () => $("#done").close());
+</script>
+</body>
+</html>
