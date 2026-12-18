@@ -1,6 +1,6 @@
-# Harvest Festival Form
+# Christmas Carnival Form
 
-Two-slide registration and food-choice form for the St John's the Baptist Indian Orthodox Congregation harvest festival.
+Two-slide registration and food-choice form for the St John's the Baptist Indian Orthodox Congregation Christmas carnival (Sunday, 27 December 2026, 80 Craigmillar Ave, St. John's, NL A1E 1Z8).
 
 Live page (after enabling GitHub Pages): https://tonyvargheser.github.io/harvest-festival/
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Harvest Festival – St John’s the Baptist Indian Orthodox Congregation</title>
+<title>Christmas Carnival – St John’s the Baptist Indian Orthodox Congregation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
@@ -40,6 +40,7 @@ h1{
 }
 .sub{font-family:var(--display);font-style:italic;font-size:clamp(19px,3.6vw,24px);color:var(--muted);margin:0}
 .wheat{width:120px;height:auto;margin:0 auto 4px;display:block}
+.venue{margin:8px 0 0;font-size:19px;color:var(--ink)}.venue b{font-variant:small-caps;letter-spacing:.1em;color:var(--gold);font-weight:600}
 .orn{display:block;width:min(320px,70%);margin:14px auto}
 
 .steps{display:flex;justify-content:center;gap:10px;margin:8px 0 24px;font-family:var(--display);font-variant:small-caps;letter-spacing:.08em}
@@ -179,13 +180,18 @@ dialog::backdrop{background:rgba(58,42,34,.55)}
 
 <header>
   <svg class="wheat" viewBox="0 0 120 100" aria-hidden="true">
-    <use href="#ear" x="40" width="40" height="100" transform="rotate(-26 60 100)"/>
-    <use href="#ear" x="40" width="40" height="100" transform="rotate(26 60 100)"/>
-    <use href="#ear" x="40" width="40" height="100"/>
+    <g fill="#4a5d2e" stroke="#33421e" stroke-width=".8">
+      <path d="M18 78c8-14 22-14 30-4-8 12-22 14-30 4z"/><path d="M102 78c-8-14-22-14-30-4 8 12 22 14 30 4z"/>
+      <path d="M30 86c10-10 22-8 28 2-8 8-22 8-28-2z"/><path d="M90 86c-10-10-22-8-28 2 8 8 22 8 28-2z"/>
+    </g>
+    <g fill="#b3261e"><circle cx="56" cy="88" r="4"/><circle cx="64" cy="88" r="4"/><circle cx="60" cy="82" r="4"/></g>
+    <polygon points="60.0,6.0 65.7,36.1 91.1,18.9 73.9,44.3 104.0,50.0 73.9,55.7 91.1,81.1 65.7,63.9 60.0,94.0 54.3,63.9 28.9,81.1 46.1,55.7 16.0,50.0 46.1,44.3 28.9,18.9 54.3,36.1" fill="#d9a441" stroke="#a97b2a" stroke-width="1.2" transform="translate(0,-6)"/>
+    <circle cx="60" cy="44" r="6" fill="#6e1f2b"/>
   </svg>
-  <div class="kicker">Harvest Festival</div>
+  <div class="kicker">Christmas Carnival</div>
   <h1>St John’s the Baptist<br>Indian Orthodox Congregation</h1>
-  <p class="sub">A celebration of gratitude, fellowship &amp; food</p>
+  <p class="sub">A celebration of joy, fellowship &amp; food</p>
+  <p class="venue"><b>Date:</b> Sunday, 27 December 2026<br><b>Venue:</b> 80 Craigmillar Ave, St. John’s, NL A1E 1Z8</p>
   <svg class="orn" aria-hidden="true"><use href="#divider"/></svg>
 </header>
 
@@ -198,10 +204,10 @@ dialog::backdrop{background:rgba(58,42,34,.55)}
 
 <!-- ================= SLIDE 1 ================= -->
 <section class="slide" id="slide1" aria-labelledby="h-welcome">
-  <h2 id="h-welcome">Welcome to Our Harvest Festival</h2>
-  <p class="epigraph">“Thou crownest the year with thy goodness.”<cite>Psalm 65:11 (KJV)</cite></p>
+  <h2 id="h-welcome">Welcome to Our Christmas Carnival</h2>
+  <p class="epigraph">“Glory to God in the highest, and on earth peace, good will toward men.”<cite>Luke 2:14 (KJV)</cite></p>
   <div class="welcome">
-    <p>Dear family and friends, we warmly invite you to join our congregation as we give thanks for the blessings of the year and share a festival of food and fellowship.</p>
+    <p>Dear family and friends, we warmly invite you to join our congregation at 80 Craigmillar Ave, St. John’s, on Sunday, 27 December 2026, as we celebrate the Christmas season with a carnival of food and fellowship.</p>
     <p>Please tell us a little about yourself below. On the next page you may, if you wish, choose the dishes you would like to enjoy.</p>
   </div>
 
@@ -242,7 +248,7 @@ dialog::backdrop{background:rgba(58,42,34,.55)}
 
 <!-- ================= SLIDE 2 ================= -->
 <section class="slide" id="slide2" hidden aria-labelledby="h-food">
-  <h2 id="h-food">The Food Festival</h2>
+  <h2 id="h-food">The Food Carnival</h2>
   <p class="hint" style="text-align:center">Choosing is entirely optional. Tick any dishes you would like and set the number of portions.</p>
   <svg class="orn" aria-hidden="true" style="margin-top:0"><use href="#divider"/></svg>
 
@@ -360,7 +366,7 @@ dialog::backdrop{background:rgba(58,42,34,.55)}
   <div class="charity">
     <svg class="orn" aria-hidden="true" style="margin-top:0"><use href="#divider"/></svg>
     <h3>In Conclusion — Giving with Thanksgiving</h3>
-    <p>Our harvest is a time to share what we have received. If you wish, please make a charity contribution by Interac e-Transfer. Every gift, large or small, is gratefully received.</p>
+    <p>Christmas is a time to share what we have received. If you wish, please make a charity contribution by Interac e-Transfer. Every gift, large or small, is gratefully received.</p>
 
     <div class="chips" role="radiogroup" aria-label="Contribution amount">
       <label class="chip"><input type="radio" name="amount" value="10"><span>$10</span></label>
@@ -378,7 +384,7 @@ dialog::backdrop{background:rgba(58,42,34,.55)}
       <dt>Send Interac e-Transfer to</dt>
       <dd class="row"><span id="etEmail"></span><button type="button" class="copy" id="copyEt">Copy</button></dd>
       <dt>Message / memo</dt>
-      <dd>Harvest Festival Charity</dd>
+      <dd>Christmas Carnival Charity</dd>
     </dl>
     <p class="fine">This form only records your intention. It does not process any payment — please send your e-Transfer separately from your own banking app.</p>
   </div>
@@ -469,7 +475,9 @@ $("#form").addEventListener("submit", e => {
   let amt = f.get("amount");
   if (amt === "other") amt = ($("#otherAmt").value || "").trim();
   const lines = [
-    "HARVEST FESTIVAL RESPONSE",
+    "CHRISTMAS CARNIVAL RESPONSE",
+    "Date: Sunday, 27 December 2026",
+    "Venue: 80 Craigmillar Ave, St. John’s, NL A1E 1Z8",
     "St John’s the Baptist Indian Orthodox Congregation",
     "",
     `Name: ${f.get("name")}`,
@@ -503,7 +511,7 @@ $("#form").addEventListener("submit", e => {
   const mail = $("#mailSum");
   if (CONFIG.organiserEmail){
     mail.hidden = false;
-    mail.href = `mailto:${CONFIG.organiserEmail}?subject=${encodeURIComponent("Harvest Festival response – " + f.get("name"))}&body=${encodeURIComponent(lines)}`;
+    mail.href = `mailto:${CONFIG.organiserEmail}?subject=${encodeURIComponent("Christmas Carnival response – " + f.get("name"))}&body=${encodeURIComponent(lines)}`;
   }
   $("#done").showModal();
 });
