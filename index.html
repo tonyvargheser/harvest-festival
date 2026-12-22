@@ -156,6 +156,16 @@ dialog::backdrop{background:rgba(58,42,34,.55)}
   .nav .btn{flex:1}
 }
 @media (prefers-reduced-motion:reduce){.slide{animation:none}}
+
+/* Order animation */
+#feast{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(58,42,34,.62);opacity:0;pointer-events:none;transition:opacity .35s}
+#feast.on{opacity:1;pointer-events:auto;cursor:pointer}
+#feast .tray{position:fixed;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fffaf0,#efe1bd);border:6px double var(--gold);box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 0 0 10px rgba(176,138,62,.14)}
+#feast .item{position:fixed;border-radius:50%;overflow:hidden;border:3px solid var(--gold);background:#fffdf6;box-shadow:0 6px 16px rgba(0,0,0,.35);will-change:transform}
+#feast .item img{width:100%;height:100%;object-fit:cover;display:block}
+#feast .spark{position:fixed;width:12px;height:12px;background:var(--gold-l);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);will-change:transform}
+#feast .msg{position:fixed;left:0;right:0;text-align:center;color:#fdf6e3;font-family:var(--display);font-weight:700;font-size:clamp(24px,5.4vw,36px);text-shadow:0 2px 10px rgba(0,0,0,.6);padding:0 16px;opacity:0}
+#feast .msg small{display:block;font-family:var(--body);font-weight:400;font-style:italic;font-size:.55em;margin-top:2px}
 </style>
 </head>
 <body>
@@ -336,6 +346,8 @@ dialog::backdrop{background:rgba(58,42,34,.55)}
 </form>
 </div></div>
 
+<div id="feast" aria-hidden="true"><div class="tray"></div><div class="msg"></div></div>
+
 <dialog id="done">
   <div class="dlg">
     <h2>Thank You!</h2>
@@ -403,6 +415,74 @@ async function copy(text, btn){
 }
 $("#copyEt").addEventListener("click", e => copy(CONFIG.etransferEmail, e.target));
 
+
+/* ---------- "All the food together" animation ---------- */
+function playFeast(dishes, name, done){
+  const box = $("#feast");
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !box.animate){ done(); return; }
+  box.querySelectorAll(".item,.spark").forEach(n => n.remove());
+  const W = document.documentElement.clientWidth, H = innerHeight, D = Math.min(W * .84, H * .56, 360), R = D / 2;
+  const cx = W / 2, cy = H / 2 + 6;
+  const tray = $(".tray", box);
+  Object.assign(tray.style, {width: D + "px", height: D + "px", left: (cx - R) + "px", top: (cy - R) + "px"});
+  const msg = $(".msg", box);
+  msg.style.top = (cy - R - 96) + "px";
+  msg.innerHTML = "";
+  msg.append(document.createTextNode("Your feast is served!"));
+  const sm = document.createElement("small");
+  sm.textContent = name ? "Thank you, " + name.split(" ")[0] : "Thank you";
+  msg.append(sm);
+
+  const n = dishes.length, ring = n > 1 ? R * .58 : 0;
+  const chord = n > 1 ? 2 * ring * Math.sin(Math.PI / n) : 999;
+  const size = Math.round(Math.min([0, 150, 118, 104, 92, 90, 76, 74, 70][Math.min(n, 8)] || 70, chord * .94, R * 1.2));
+  let finish = false;
+  const end = () => { if (finish) return; finish = true; box.classList.remove("on"); setTimeout(done, 300); };
+  box.onclick = end;
+
+  box.classList.add("on");
+  tray.animate([{transform: "scale(.2) rotate(-40deg)", opacity: 0}, {transform: "none", opacity: 1}],
+               {duration: 600, easing: "cubic-bezier(.2,1.2,.3,1)", fill: "both"});
+
+  let lastEnd = 600;
+  dishes.forEach((d, i) => {
+    const src = $("img", d).src;
+    const a = n > 1 ? (-Math.PI / 2 + i * 2 * Math.PI / n) : 0;
+    const tx = cx + ring * Math.cos(a) - size / 2, ty = cy + ring * Math.sin(a) - size / 2;
+    const fr = ($("figure", d) || d).getBoundingClientRect();
+    const sx = fr.left + fr.width / 2 - (tx + size / 2), sy = fr.top + fr.height / 2 - (ty + size / 2);
+    const el = document.createElement("div");
+    el.className = "item";
+    Object.assign(el.style, {width: size + "px", height: size + "px", left: tx + "px", top: ty + "px"});
+    const im = document.createElement("img"); im.src = src; im.alt = ""; el.append(im);
+    box.append(el);
+    const delay = 350 + i * 260, dur = 1000;
+    el.animate([
+      {transform: `translate(${sx}px,${sy}px) scale(${Math.max(.4, fr.width / size)}) rotate(-25deg)`, opacity: .0, offset: 0},
+      {opacity: 1, offset: .15},
+      {transform: `translate(${sx * .35}px,${sy * .35 - 70}px) scale(.9) rotate(10deg)`, offset: .6},
+      {transform: "translate(0,0) scale(1.12) rotate(0)", offset: .86},
+      {transform: "none", offset: 1}
+    ], {duration: dur, delay, easing: "ease-in-out", fill: "both"});
+    lastEnd = Math.max(lastEnd, delay + dur);
+  });
+
+  setTimeout(() => {           /* sparkles burst */
+    for (let i = 0; i < 26; i++){
+      const s = document.createElement("i"); s.className = "spark";
+      s.style.left = cx + "px"; s.style.top = cy + "px";
+      box.append(s);
+      const ang = Math.random() * 6.283, dist = R * (.7 + Math.random() * .9);
+      s.animate([{transform: "translate(-50%,-50%) scale(0)", opacity: 1},
+                 {transform: `translate(${Math.cos(ang) * dist}px,${Math.sin(ang) * dist}px) scale(${.8 + Math.random() * 1.2}) rotate(180deg)`, opacity: 0}],
+                {duration: 1100 + Math.random() * 600, easing: "ease-out", fill: "both"});
+    }
+    tray.animate([{transform: "scale(1)"}, {transform: "scale(1.05)"}, {transform: "scale(1)"}], {duration: 500});
+    msg.animate([{opacity: 0, transform: "translateY(10px)"}, {opacity: 1, transform: "none"}], {duration: 500, fill: "both"});
+  }, lastEnd - 150);
+  setTimeout(end, lastEnd + 1900);
+}
+
 /* submit */
 $("#form").addEventListener("submit", e => {
   e.preventDefault();
@@ -449,7 +529,9 @@ $("#form").addEventListener("submit", e => {
     mail.hidden = false;
     mail.href = `mailto:${CONFIG.organiserEmail}?subject=${encodeURIComponent("Harvest Carnival response – " + f.get("name"))}&body=${encodeURIComponent(lines)}`;
   }
-  $("#done").showModal();
+  const picked = $$(".dish.selected");
+  const open = () => $("#done").showModal();
+  if (picked.length) playFeast(picked, String(f.get("name") || ""), open); else open();
 });
 $("#copySum").addEventListener("click", e => copy($("#summary").textContent, e.target));
 $("#closeDlg").addEventListener("click", () => $("#done").close());
